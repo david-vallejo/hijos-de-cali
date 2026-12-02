@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hijos de Cali, emisora de salsa</title>
+<meta name="description" content="Hijos de Cali, emisora de salsa en línea. Salsa las 24 horas.">
+<meta name="theme-color" content="#FFB800">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2315121C'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23E63323'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFF4DC'/%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: "Shrikhand";
+    src: url("fonts/shrikhand.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Instrument Sans";
+    src: url("fonts/instrument-sans.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+  :root {
+    --mango: #FFB800;
+    --ink: #1A1446;
+    --tomato: #E63323;
+    --cream: #FFF4DC;
+    --vinyl: #15121C;
+    --disc: min(78vw, 62vh, 560px);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--mango);
+    overflow-x: clip;
+  }
+  html { overflow-x: clip; }
+
+  .stage {
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 5vw, 80px);
+    padding: clamp(24px, 5vw, 72px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ---------- words ---------- */
+  .words { min-width: 0; }
+  h1 {
+    font-family: "Shrikhand", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(64px, 10.5vw, 168px);
+    line-height: .86;
+    letter-spacing: -.01em;
+    margin: 0;
+  }
+  .tagline {
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 500;
+    margin: clamp(18px, 2.4vw, 32px) 0 0;
+  }
+  .now {
+    margin-top: clamp(28px, 4.5vw, 64px);
+    padding-top: 20px;
+    border-top: 3px solid var(--ink);
+    max-width: 30em;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .status i {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ink);
+  }
+  .status.live i { background: var(--tomato); }
+  #title {
+    font-size: clamp(22px, 2.4vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+  }
+  #hint { margin: 10px 0 0; font-size: 17px; }
+
+  .volume {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    max-width: 320px;
+    font-weight: 500;
+  }
+  .volume input {
+    flex: 1;
+    accent-color: var(--ink);
+    height: 28px;
+  }
+
+  /* ---------- the record is the play button ---------- */
+  .deck {
+    position: relative;
+    width: var(--disc);
+    height: var(--disc);
+    margin-right: calc(var(--disc) * -0.12);
+  }
+  .sun {
+    position: absolute;
+    width: 74%; height: 74%;
+    left: -16%; top: -12%;
+    border-radius: 50%;
+    background: var(--tomato);
+  }
+  #play {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #play:focus-visible { outline: 5px solid var(--ink); outline-offset: 8px; }
+  .record {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, transparent 0 19%, rgba(255,255,255,.07) 19.3% 19.6%, transparent 20%),
+      repeating-radial-gradient(circle, #15121C 0 1.1px, #262231 1.6px 2.2px),
+      var(--vinyl);
+    animation: spin 1.8s linear infinite;
+    animation-play-state: paused;
+  }
+  .shadow {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: rgba(26, 20, 70, .22);
+    transform: translateY(3.2%) scale(.985);
+  }
+  .record::before { /* light sweep on the vinyl */
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.13) 14%, transparent 21% 58%, rgba(255,255,255,.1) 64%, transparent 70%);
+  }
+  .label {
+    position: absolute;
+    inset: 31%;
+    border-radius: 50%;
+    background: var(--tomato);
+    border: calc(var(--disc) * .012) solid var(--cream);
+  }
+  .label::before { /* cream wedge so the spin is visible */
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--cream) 0 12%, transparent 12% 50%, var(--cream) 50% 62%, transparent 62%);
+    opacity: .28;
+  }
+  .is-playing .record { animation-play-state: running; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .icon { /* stays upright while the record turns */
+    position: absolute;
+    inset: 39%;
+    border-radius: 50%;
+    background: var(--cream);
+    display: grid;
+    place-items: center;
+    transition: transform .15s ease;
+  }
+  #play:hover .icon { transform: scale(1.06); }
+  #play:active .icon { transform: scale(.96); }
+  .icon svg { width: 46%; height: 46%; fill: var(--ink); }
+  .icon .pause { display: none; }
+  .is-playing .icon .pause { display: block; }
+  .is-playing .icon .play { display: none; }
+
+  .arm { /* tonearm drops onto the record while playing */
+    position: absolute;
+    right: 4%; top: -6%;
+    width: 9%; height: 62%;
+    transform-origin: 50% 8%;
+    transform: rotate(-24deg);
+    transition: transform .7s cubic-bezier(.3, .9, .3, 1);
+    pointer-events: none;
+  }
+  .is-playing .arm { transform: rotate(6deg); }
+  .arm::before { /* pivot */
+    content: "";
+    position: absolute; left: 50%; top: 0;
+    width: 100%; aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .arm::after { /* arm + head */
+    content: "";
+    position: absolute; left: 50%; top: 6%;
+    width: 22%; height: 94%;
+    transform: translateX(-50%);
+    border-radius: 99px;
+    background: linear-gradient(var(--ink) 0 84%, var(--cream) 84% 100%);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  /* ---------- small screens: record first, big and centered ---------- */
+  @media (max-width: 860px) {
+    :root { --disc: min(84vw, 46vh, 460px); }
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 28px;
+      padding: 28px 22px 36px;
+    }
+    .deck { order: -1; margin: 6px auto 0; }
+    h1 { font-size: clamp(56px, 17vw, 96px); }
+    .volume { max-width: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .record { animation: none; }
+    .arm, .icon { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="words">
+    <h1>Hijos<br>de Cali</h1>
+    <p class="tagline">Salsa las 24 horas.</p>
+
+    <div class="now">
+      <span id="status" class="status"><i></i><span id="status-text">Demo</span></span>
+      <p id="title">Hijos de Cali</p>
+      <p id="hint">Toca el disco para escuchar.</p>
+      <label class="volume">
+        Volumen
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.9">
+      </label>
+    </div>
+  </section>
+
+  <div id="deck" class="deck">
+    <div class="sun"></div>
+    <div class="shadow"></div>
+    <div class="record"><div class="label"></div></div>
+    <div class="icon" aria-hidden="true">
+      <svg class="play" viewBox="0 0 24 24"><path d="M7 4v16l14-8z"/></svg>
+      <svg class="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+    </div>
+    <div class="arm"></div>
+    <button id="play" aria-label="Escuchar la emisora" aria-pressed="false"></button>
+  </div>
+</main>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ------------------------------------------------------------------
+   The only setting.
+   Paste the station's stream address between the quotes, for example
+   "https://radio.tudominio.com/radio.mp3". While it is empty the page
+   plays the demo loops in music/.
+   (The stream must be https if this page is served over https.)
+------------------------------------------------------------------- */
+const STREAM_URL = "";
+
+const DEMO_TRACKS = [
+  { src: "music/01-demo-la-menor.mp3", title: "Montuno en La menor (demo)" },
+  { src: "music/02-demo-do-mayor.mp3", title: "Tumbao en Do (demo)" },
+  { src: "music/03-demo-re-menor.mp3", title: "Descarga en Re menor (demo)" },
+];
+
+const audio = document.getElementById("audio");
+const deck = document.getElementById("deck");
+const playBtn = document.getElementById("play");
+const titleEl = document.getElementById("title");
+const hintEl = document.getElementById("hint");
+const statusEl = document.getElementById("status");
+const statusText = document.getElementById("status-text");
+const volume = document.getElementById("volume");
+
+let mode = STREAM_URL ? "live" : "demo";
+let demoIndex = 0;
+let wantPlaying = false;
+
+function setTitle(text) {
+  titleEl.textContent = text;
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: text, artist: "Hijos de Cali" });
+  }
+}
+
+function setMode(next) {
+  mode = next;
+  statusEl.className = "status " + mode;
+  statusText.textContent = mode === "live" ? "En vivo" : "Demo";
+  setTitle(mode === "live" ? "Hijos de Cali" : DEMO_TRACKS[demoIndex].title);
+}
+
+function load() {
+  if (mode === "live") {
+    // cache-buster so the browser always joins the stream at "now"
+    audio.src = STREAM_URL + (STREAM_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+  } else {
+    audio.src = DEMO_TRACKS[demoIndex].src;
+    setTitle(DEMO_TRACKS[demoIndex].title);
+  }
+}
+
+function play() {
+  wantPlaying = true;
+  load();
+  audio.play().catch(() => {});
+}
+
+function stop() {
+  wantPlaying = false;
+  audio.pause();
+  if (mode === "live") audio.removeAttribute("src"); // stop downloading the stream
+}
+
+playBtn.addEventListener("click", () => (wantPlaying ? stop() : play()));
+
+audio.addEventListener("playing", () => {
+  deck.classList.add("is-playing");
+  playBtn.setAttribute("aria-pressed", "true");
+  playBtn.setAttribute("aria-label", "Pausar la emisora");
+  hintEl.textContent = "Toca el disco para pausar.";
+});
+audio.addEventListener("pause", () => {
+  deck.classList.remove("is-playing");
+  playBtn.setAttribute("aria-pressed", "false");
+  playBtn.setAttribute("aria-label", "Escuchar la emisora");
+  hintEl.textContent = "Toca el disco para escuchar.";
+});
+audio.addEventListener("ended", () => {
+  if (mode === "demo") {
+    demoIndex = (demoIndex + 1) % DEMO_TRACKS.length;
+    if (wantPlaying) play();
+  }
+});
+audio.addEventListener("error", () => {
+  if (!wantPlaying) return;
+  if (mode === "live") {
+    // station unreachable: keep the music going with the demo loops
+    setMode("demo");
+    play();
+    hintEl.textContent = "No hay conexión con la emisora. Suena el demo mientras vuelve.";
+  } else {
+    deck.classList.remove("is-playing");
+    wantPlaying = false;
+    hintEl.textContent = "No se pudo cargar el audio. Revisa tu conexión y toca el disco otra vez.";
+  }
+});
+
+volume.addEventListener("input", () => { audio.volume = volume.value; });
+audio.volume = volume.value;
+
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.setActionHandler("play", play);
+  navigator.mediaSession.setActionHandler("pause", stop);
+}
+
+// "Now playing" from the station's status page
+async function refreshStatus() {
+  if (mode !== "live") return;
+  try {
+    const res = await fetch(new URL("/status-json.xsl", STREAM_URL), { cache: "no-store" });
+    const data = await res.json();
+    let source = data.icestats && data.icestats.source;
+    if (Array.isArray(source)) {
+      const mount = new URL(STREAM_URL).pathname;
+      source = source.find(s => s.listenurl && s.listenurl.endsWith(mount)) || source[0];
+    }
+    if (source && source.title) setTitle(source.title);
+  } catch (e) { /* keep the last title */ }
+}
+
+setMode(mode);
+if (mode === "live") {
+  refreshStatus();
+  setInterval(refreshStatus, 15000);
+}
+</script>
+</body>
+</html>

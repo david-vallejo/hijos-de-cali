@@ -1,0 +1,10 @@
+services:
+  radio:
+    build: ./server
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"   # listeners + Icecast admin
+      - "8005:8005"   # live DJ input (BUTT / Mixxx)
+    volumes:
+      - ./music:/music:ro
