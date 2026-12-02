@@ -62,6 +62,7 @@ DJ with BUTT/Mixxx ──> live input :8005 ──────┼──> Icecast
 | `setup.sh`, `docker-compose.yml`, `server/` | The station: Icecast (stream server) + Liquidsoap (AutoDJ and live input) |
 | `music/` | Three short computer-generated demo loops so it plays out of the box |
 | `tools/make_demo_tracks.py` | The script that generated those loops |
+| `docs/Hijos-de-Cali-guia.pdf` | Guide in Spanish: what's needed, costs, and the legal steps for Brandon, Florida |
 
 Each listener at 128 kbps uses about 58 MB per hour. `MAX_LISTENERS` in `.env`
 (default 100) caps concurrent listeners so a small server's bandwidth isn't exhausted.
